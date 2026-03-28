@@ -1,0 +1,263 @@
+[
+  {
+    "date": "January 1, 2026",
+    "name": "New Year’s Day",
+    "priority": "low",
+    "description": "The island exhales after the midnight crescendo, waking to a softer, greener landscape where the scent of tropical rain mingles with the fading smoke of fireworks.",
+    "detail": "A national holiday where government offices close their doors, but the heart of Bali's tourism beats on in bustling cafes and sun-drenched beach clubs.",
+    "do": ["Expect limited government services", "Visit tourist areas as they remain active"],
+    "dont": []
+  },
+  {
+    "date": "Early January, 2026",
+    "name": "Post-NYE Social Season",
+    "priority": "low",
+    "description": "As the grand spectacles of December fade, a more intimate social rhythm takes hold, with golden Uluwatu sunsets providing the backdrop for deep, rhythmic basslines and chilled cocktails.",
+    "detail": "This is the 'sweet spot' for digital nomads and long-stay travelers, focusing on the sophisticated beach club culture of Canggu and the clifftop energy of the Bukit Peninsula.",
+    "do": ["Visit beach clubs in Canggu and Uluwatu", "Enjoy Bali DJ events"],
+    "dont": []
+  },
+  {
+    "date": "February 7, 2026",
+    "name": "Tumpek Kandang",
+    "priority": "low",
+    "description": "A day of quiet reverence for the animal kingdom, where the morning air is filled with the scent of incense and the sight of intricate offerings adorning beloved pets and essential livestock.",
+    "detail": "Based on the 210-day Pawukon calendar, this ceremony honors Sang Hyang Pasupati as the guardian of animals, reflecting Bali's deep spiritual bond with all living creatures.",
+    "do": ["Observe quiet rituals", "Notice offerings placed on pets and livestock"],
+    "dont": ["Expect public performances"]
+  },
+  {
+    "date": "February 17, 2026",
+    "name": "Chinese New Year",
+    "priority": "medium",
+    "description": "The streets of Denpasar and Kuta transform into a vibrant tapestry of crimson and gold, alive with the thunderous rhythm of drums and the mesmerizing dance of lions amidst clouds of sweet incense.",
+    "detail": "Centered around historic temples like Vihara Dharmayana in Kuta, this celebration highlights Bali's diverse cultural heritage and the seamless integration of Chinese-Indonesian traditions.",
+    "do": ["Visit Chinese temples in Denpasar and Kuta", "Look for lion dances and lanterns", "Try special festive menus"],
+    "dont": []
+  },
+  {
+    "date": "March 14, 2026",
+    "name": "Tumpek Wayang",
+    "priority": "low",
+    "description": "A mystical day dedicated to the ancient art of storytelling, where flickering oil lamps cast long, dancing shadows of leather puppets across white screens, weaving tales of gods and demons.",
+    "detail": "This is a crucial day for inner purification (Sapuh Leger), especially for those born on this specific day, and it honors Lord Sang Hyang Iswara for the gift of artistic expression.",
+    "do": ["Visit cultural spaces for shadow puppetry", "Participate in inner cleansing rituals"],
+    "dont": []
+  },
+  {
+    "date": "March 16–17, 2026",
+    "name": "Melasti Ceremonies",
+    "priority": "high",
+    "description": "Waves of white-clad devotees flow toward the sea like a river of purity, carrying sacred temple heirlooms to be washed by the salt spray under a vast, azure sky.",
+    "detail": "Occurring days before Nyepi, these massive beach processions are a visual masterpiece of Balinese Hinduism, involving the purification of 'Pratima' (temple objects) in the life-giving waters of the ocean.",
+    "do": ["Watch processions along the beaches", "Witness sacred object purifications"],
+    "dont": ["Expect fast travel near coastal areas due to traffic"]
+  },
+  {
+    "date": "March 18, 2026",
+    "name": "Ogoh-Ogoh Parades",
+    "priority": "high",
+    "description": "The twilight air crackles with anticipation as monstrous, multi-headed effigies with glowing eyes are hoisted high, paraded through the streets to the chaotic, rhythmic clanging of gamelan music.",
+    "detail": "These parades represent the 'Bhuta Kala' or negative energies being driven out of the village. The night is a theatrical explosion of community creativity before the absolute silence of the following day.",
+    "do": ["Watch from neighbourhood streets", "Expect road closures by late afternoon"],
+    "dont": ["Interrupt the processions"]
+  },
+  {
+    "date": "March 19, 2026",
+    "name": "Nyepi (Day of Silence)",
+    "priority": "high",
+    "description": "Bali vanishes into a profound, velvety stillness; the roads go empty, the lights go dark, and the island surrenders to a silence so deep you can hear the rustle of palms and the pulse of the earth.",
+    "detail": "The entire island—including the international airport—shuts down from 6 AM to 6 AM. It is a day of self-reflection, meditation, and complete cessation of all worldly activities (Amati Geni, Amati Karya, Amati Lelunganan, Amati Lelanguan).",
+    "do": ["Stay indoors (6am to 6am)", "Dim your lights", "Enjoy stargazing", "Plan accommodation well in advance"],
+    "dont": ["Schedule flights on this day", "Use vehicles", "Access the beach", "Make noise or seek public entertainment"]
+  },
+  {
+    "date": "March 21–22, 2026",
+    "name": "Eid al-Fitr (National Holiday Period)",
+    "priority": "medium",
+    "description": "A season of warmth and homecoming, where the scent of rendang and sweet cakes fills the air, and a festive spirit of forgiveness and family unity spreads across the archipelago.",
+    "detail": "Known as 'Lebaran', this marks the end of Ramadan. While Bali is majority Hindu, this national holiday brings a surge of domestic travelers from neighboring islands, filling hotels and roads with a celebratory energy.",
+    "do": ["Prepare for increased domestic travel"],
+    "dont": ["Expect clear roads"]
+  },
+  {
+    "date": "April 15–19, 2026",
+    "name": "Bali Spirit Festival",
+    "priority": "medium",
+    "description": "A vibrant kaleidoscope of movement and sound, where the rhythmic breath of hundreds of yogis harmonizes with the soulful melodies of world music under a canopy of lush jungle green.",
+    "detail": "Hosted in the hills of Ubud, this world-renowned festival is a melting pot of yoga, dance, and music, fostering global community and personal transformation through the Balinese concept of Tri Hita Karana.",
+    "do": ["Participate in yoga, breathwork, and dance", "Attend evening concerts", "Join as a beginner if curious"],
+    "dont": []
+  },
+  {
+    "date": "April 18, 2026",
+    "name": "Tumpek Landep",
+    "priority": "low",
+    "description": "The metallic gleam of cars and motorcycles is softened by delicate palm-leaf offerings, as the island pauses to bless the sharp tools and modern technology that shape daily life.",
+    "detail": "Originally dedicated to the blessing of heirlooms like the Keris (traditional dagger), this day has evolved to include all metal objects—from laptops to cars—symbolizing the sharpening of the mind and intellect.",
+    "do": ["Notice offerings on cars, motorbikes, and shopfronts", "Bless metal and technology"],
+    "dont": []
+  },
+  {
+    "date": "May 20–26, 2026",
+    "name": "Bali Hope Ultra",
+    "priority": "low",
+    "description": "Determination etched on sweat-streaked faces, runners push through the humid morning air, their footsteps a rhythmic beat against the backdrop of Bali's rugged, volcanic terrain.",
+    "detail": "This is more than just a race; it's a mission-driven endurance event that raises funds for local Balinese communities, focusing on education and environmental sustainability.",
+    "do": ["Engage with the endurance running community"],
+    "dont": []
+  },
+  {
+    "date": "May 23, 2026",
+    "name": "Tumpek Uduh",
+    "priority": "low",
+    "description": "A day when the island's gardens and fields are treated with the tenderness of a loved one, with colorful offerings tied to the trunks of trees in a beautiful gesture of gratitude for the earth's bounty.",
+    "detail": "Also known as Tumpek Pengatag, this day is dedicated to Sang Hyang Sangkara, the god of plants. It serves as a spiritual reminder of the vital role nature plays in sustaining life and the Balinese commitment to environmental harmony.",
+    "do": ["Observe offerings on trees and gardens", "Honour nature and plants"],
+    "dont": []
+  },
+  {
+    "date": "May 31, 2026",
+    "name": "Vesak Day",
+    "priority": "medium",
+    "description": "A golden glow emanates from Buddhist temples as the scent of jasmine and lotus flowers fills the air, and devotees walk in peaceful procession to honor the birth, enlightenment, and passing of the Buddha.",
+    "detail": "While primarily celebrated at Vihara Buddha Sakyamuni in Denpasar or Brahma Vihara Arama in North Bali, this national holiday is a time of deep spiritual reflection and acts of merit-making.",
+    "do": ["Observe Buddhist traditions peacefully"],
+    "dont": []
+  },
+  {
+    "date": "Mid-June to Mid-July, 2026",
+    "name": "Bali Arts Festival",
+    "priority": "medium",
+    "description": "A month-long explosion of color and rhythm, where the air is thick with the sound of bronze gamelan and the sight of dancers in shimmering gold costumes telling timeless legends.",
+    "detail": "Held at the Taman Werdhi Budaya Art Centre in Denpasar, this is the island's premier cultural showcase, featuring performers from every corner of Bali and beyond, preserving the island's rich artistic legacy.",
+    "do": ["Visit Denpasar for dance and music", "Explore local crafts"],
+    "dont": []
+  },
+  {
+    "date": "June 17, 2026",
+    "name": "Galungan",
+    "priority": "high",
+    "description": "Towering 'penjor' bamboo poles arch over every street like a canopy of woven art, decorated with the fruits of the harvest to welcome the ancestral spirits back to their family homes.",
+    "detail": "This 10-day festival celebrates the victory of Dharma (Good) over Adharma (Evil). It is a deeply family-oriented time when Balinese return to their home villages to pray and share traditional feasts like 'lawar' and 'babi guling'.",
+    "do": ["Admire streets lined with penjor", "Wander decorated streets", "Book accommodation early"],
+    "dont": ["Expect all local businesses to be open"]
+  },
+  {
+    "date": "June 27, 2026",
+    "name": "Kuningan",
+    "priority": "high",
+    "description": "A day of gentle farewells as the ancestral spirits prepare to return to the heavens, marked by yellow rice offerings and a sense of quiet fulfillment after the ten days of Galungan celebrations.",
+    "detail": "Occurring exactly ten days after Galungan, Kuningan is the climax of the festival. The use of yellow rice (Nasi Kuning) symbolizes prosperity and gratitude for the divine blessings received.",
+    "do": ["Observe the quiet conclusion of Galungan"],
+    "dont": []
+  },
+  {
+    "date": "July 2026",
+    "name": "Bali Kite Festival",
+    "priority": "medium",
+    "description": "The Sanur sky becomes a battlefield of giants, as massive traditional kites in the shapes of fish and dragons tug fiercely at their lines, dancing on the strong July winds.",
+    "detail": "This is a competitive team sport where villages compete with kites that can reach up to 10 meters in length. It is a tribute to the god Rare Angon (the god of kites and wind) and a celebration of community teamwork.",
+    "do": ["Watch massive kites in Sanur", "Book accommodation early"],
+    "dont": []
+  },
+  {
+    "date": "July onward, 2026",
+    "name": "Makepung Buffalo Races",
+    "priority": "medium",
+    "description": "The thunder of hooves and the spray of mud fill the air as decorated buffaloes pull wooden chariots at breakneck speeds, driven by jockeys in a display of raw power and agricultural pride.",
+    "detail": "Originating from Jembrana, West Bali, these races are a unique cultural tradition held to celebrate the end of the harvest season, showcasing the speed and strength of the island's water buffaloes.",
+    "do": ["Travel to West Bali for races", "Seek deep cultural insight"],
+    "dont": []
+  },
+  {
+    "date": "August 17, 2026",
+    "name": "Indonesian Independence Day",
+    "priority": "medium",
+    "description": "A wave of red and white sweeps across the island, with the sound of laughter and cheering echoing from every neighborhood as children and adults compete in traditional games under the tropical sun.",
+    "detail": "Commemorating the 1945 declaration of independence, this day is filled with 'Lomba' (competitions) like 'Panjat Pinang' (climbing a greased pole) and sack races, reflecting the spirit of 'Gotong Royong' (mutual cooperation).",
+    "do": ["Join neighbourhood games", "Observe local decorations"],
+    "dont": []
+  },
+  {
+    "date": "August 23, 2026",
+    "name": "Maybank Marathon",
+    "priority": "low",
+    "description": "Thousands of runners from around the world weave through the emerald rice paddies and traditional villages of Gianyar, cheered on by the rhythmic chanting and music of local Balinese residents.",
+    "detail": "This 'Elite Label' road race is known for its challenging course and the incredible cultural immersion it provides, with local communities lining the route to provide water, snacks, and enthusiastic support.",
+    "do": ["Watch international athletes in Gianyar"],
+    "dont": []
+  },
+  {
+    "date": "August 2026",
+    "name": "Sanur Village Festival",
+    "priority": "medium",
+    "description": "The scent of grilled seafood and the sound of live jazz mingle with the salty breeze of the Sanur coast, creating a vibrant, laid-back atmosphere perfect for families and food lovers.",
+    "detail": "This multi-day event celebrates the coastal heritage of Sanur, featuring a massive food bazaar, environmental conservation activities (like turtle releases), and a wide range of musical and artistic performances.",
+    "do": ["Visit with family", "Enjoy food stalls and beach activities"],
+    "dont": []
+  },
+  {
+    "date": "September 5, 2026",
+    "name": "Tumpek Kandang",
+    "priority": "low",
+    "description": "A recurring day of blessing for the island's animals, where the morning sun glints off the fresh offerings placed in stalls and gardens, a silent prayer for the health and prosperity of all living creatures.",
+    "detail": "This second occurrence of the year highlights the cyclical nature of the Balinese calendar and the continuous effort to maintain balance between humans, nature, and the spiritual realm.",
+    "do": ["Explore rural areas for low-key encounters"],
+    "dont": []
+  },
+  {
+    "date": "October 10, 2026",
+    "name": "Tumpek Wayang",
+    "priority": "low",
+    "description": "Once again, the flickering shadows of the Wayang Kulit come to life, weaving ancient morality plays into the cool evening air, reminding the community of the eternal struggle between light and dark.",
+    "detail": "This second Tumpek Wayang of the year reinforces the importance of the arts as a medium for spiritual teaching and the preservation of Bali's complex mythology.",
+    "do": ["Engage with storytelling and performances"],
+    "dont": []
+  },
+  {
+    "date": "October 21–25, 2026",
+    "name": "Ubud Writers & Readers Festival",
+    "priority": "medium",
+    "description": "The air in Ubud's lush ravines is thick with the exchange of ideas, as the world's most creative minds gather to share stories, poetry, and perspectives under the shade of ancient banyan trees.",
+    "detail": "This is more than a book festival; it's a platform for global dialogue, featuring panel discussions, literary lunches, and workshops that explore the intersection of culture, politics, and the human experience.",
+    "do": ["Attend talks and workshops", "Engage in thoughtful travel"],
+    "dont": []
+  },
+  {
+    "date": "November 14, 2026",
+    "name": "Tumpek Landep",
+    "priority": "low",
+    "description": "A final blessing for the tools of the modern age, where the gleam of polished steel meets the vibrant colors of temple offerings, a spiritual reset for the technology that drives the island's future.",
+    "detail": "As the third occurrence of the year, it emphasizes the constant need for mental clarity and the 'sharpening' of one's inner wisdom to navigate the complexities of contemporary life.",
+    "do": ["Observe blessing of tools"],
+    "dont": []
+  },
+  {
+    "date": "November 2026",
+    "name": "Joyland Festival",
+    "priority": "low",
+    "description": "A creative playground where indie melodies and stand-up comedy echo through the palms, drawing a stylish, artistic crowd into a weekend of cinematic screenings and community workshops.",
+    "detail": "Usually held on the lush grounds of the Peninsula Island in Nusa Dua, Joyland is a multidisciplinary festival that focuses on environmental sustainability and the celebration of Indonesia's thriving independent creative scene.",
+    "do": ["Enjoy comedy, film, and music"],
+    "dont": []
+  },
+  {
+    "date": "Mid-December, 2026",
+    "name": "Major Music Festivals",
+    "priority": "low",
+    "description": "The island's southern cliffs and beaches vibrate with the energy of thousands, as world-class DJs spin deep house and techno under a canopy of stars and a display of spectacular pyrotechnics.",
+    "detail": "Centered around iconic venues like Savaya, Finns, and Potato Head, these mid-december festivals draw a global audience for a high-production experience that blends world-class music with Bali's stunning natural beauty.",
+    "do": ["Chase sunset sets and rooftop grooves", "Book accommodation early"],
+    "dont": []
+  },
+  {
+    "date": "December 31, 2026",
+    "name": "New Year’s Eve",
+    "priority": "low",
+    "description": "A deafening, dazzling finale to the year, where the night sky over Seminyak and Kuta is set ablaze with a thousand colors, and the pulse of the island reaches a fever pitch of celebration and hope.",
+    "detail": "From intimate rooftop gatherings to massive beach parties, the entire island is a stage for the year-end countdown, culminating in a spectacular display of fireworks that reflects off the dark waters of the Indian Ocean.",
+    "do": ["Attend beach club and hotel celebrations"],
+    "dont": []
+  }
+]
