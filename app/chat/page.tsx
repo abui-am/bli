@@ -9,6 +9,24 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { motion, AnimatePresence } from 'framer-motion';
 
+function extractYouTubeVideoIds(text: string): string[] {
+  const ids = new Set<string>();
+  const patterns = [
+    /youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/g,
+    /youtu\.be\/([A-Za-z0-9_-]{11})/g,
+    /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/g,
+  ];
+
+  for (const pattern of patterns) {
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text)) !== null) {
+      if (match[1]) ids.add(match[1]);
+    }
+  }
+
+  return Array.from(ids).slice(0, 2);
+}
+
 type Event = {
   id: string;
   date: string;
@@ -79,6 +97,18 @@ export default function ChatPage() {
   };
   const isLoading = status === 'streaming';
   const hasMessages = messages.length > 0;
+  const recommendedVideoIds = useMemo(() => {
+    const lastAssistant = [...messages].reverse().find((m) => m.role !== 'user');
+    if (!lastAssistant) return [];
+
+    const text = Array.isArray(lastAssistant.parts)
+      ? lastAssistant.parts.map((p) => (typeof p?.text === 'string' ? p.text : '')).join('')
+      : typeof lastAssistant.content === 'string'
+        ? lastAssistant.content
+        : '';
+
+    return extractYouTubeVideoIds(text);
+  }, [messages]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const starterPrompts = [
     'drive a scooter without a license',
@@ -318,6 +348,16 @@ export default function ChatPage() {
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={{
+                          a: ({ href, children }) => (
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+                            >
+                              {children}
+                            </a>
+                          ),
                           p: ({ children }) => {
                             const text = String(children).trim();
                             const isHeader = ['answer', 'risk level', 'quick tips', 'sources'].includes(
@@ -430,6 +470,42 @@ export default function ChatPage() {
         </div>
 
         <div className="border-t border-zinc-200/80 bg-zinc-50/95 px-4 py-4 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95 sm:px-6">
+          {recommendedVideoIds.length > 0 && (
+            <div className="mx-auto mb-3 w-full max-w-3xl">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Watch This
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {recommendedVideoIds.map((id) => (
+                  <div
+                    key={id}
+                    className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+                  >
+                    <div className="aspect-video">
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${id}`}
+                        title="YouTube video"
+                        className="h-full w-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    </div>
+                    <div className="flex items-center justify-between px-3 py-2">
+                      <a
+                        href={`https://www.youtube.com/watch?v=${id}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+                      >
+                        Open on YouTube
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {events.length > 0 && (
             <div className="mx-auto mb-3 flex w-full max-w-3xl flex-col gap-2">
               <div className="flex items-center justify-between">
@@ -599,9 +675,16 @@ export default function ChatPage() {
                     <Calendar className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-                      {viewingEvent.name}
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                        {viewingEvent.name}
+                      </h3>
+                      {viewingEvent.priority === 'high' && (
+                        <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-600 dark:text-amber-400">
+                          Important
+                        </span>
+                      )}
+                    </div>
                     <p className="text-sm font-medium text-zinc-500">{viewingEvent.date}</p>
                   </div>
                 </div>

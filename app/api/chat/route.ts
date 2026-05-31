@@ -2,8 +2,11 @@ import { openai } from '@ai-sdk/openai';
 import { convertToModelMessages, streamText } from 'ai';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { google } from 'googleapis';
 
 export const maxDuration = 30;
+
+const youtube = google.youtube('v3');
 
 type RagDoc = {
   source: string;
@@ -13,6 +16,7 @@ type RagDoc = {
 type EventEntry = {
   date: string;
   name: string;
+  priority: 'high' | 'medium' | 'low';
   description?: string;
   detail?: string;
   do: string[];
@@ -41,6 +45,7 @@ async function loadRagDocs() {
       text: [
         `Date: ${event.date}`,
         `Event: ${event.name}`,
+        `Priority: ${event.priority}`,
         event.description ? `Overview: ${event.description}` : '',
         event.detail ? `Key Details: ${event.detail}` : '',
         `Do: ${event.do.join('; ') || 'None'}`,
@@ -159,8 +164,21 @@ export async function POST(req: Request) {
   }
 
   try {
+    const normalizedUiMessages = uiMessages.map((msg: any) => {
+      if (msg && Array.isArray(msg.parts)) {
+        return msg;
+      }
+      if (msg && typeof msg.content === 'string') {
+        return {
+          ...msg,
+          parts: [{ type: 'text', text: msg.content }],
+        };
+      }
+      return msg;
+    });
+
     const docs = await loadRagDocs();
-    const rawQuery = extractLatestUserText(uiMessages);
+    const rawQuery = extractLatestUserText(normalizedUiMessages);
     
     // Find the selected event if any
     let selectedEventContext = '';
@@ -195,14 +213,10 @@ export async function POST(req: Request) {
     }
 
     const finalContext = selectedEventContext + retrievedContext;
-    const selectedEvent = selectedEventId && Array.isArray(docs) 
-      ? docs[parseInt(selectedEventId.replace('event-', ''), 10)] 
-      : null;
-    
     const isAllowedQuestion = currentPrefix === 'allowed';
     
     // Augment the last user message to ensure the model knows the context
-    const modelMessages = await convertToModelMessages(uiMessages);
+    const modelMessages = await convertToModelMessages(normalizedUiMessages);
     if (selectedEventId && Array.isArray(docs) && modelMessages.length > 0) {
       const eventIndex = parseInt(selectedEventId.replace('event-', ''), 10);
       if (!isNaN(eventIndex) && docs[eventIndex]) {
@@ -237,7 +251,50 @@ export async function POST(req: Request) {
     
     console.log(`Bli Chat Request - Prefix: ${currentPrefix}, Event: ${selectedEventId}, Augmented: ${!!selectedEventName}`);
     
-    const model = openai('gpt-4o-mini') as unknown as Parameters<typeof streamText>[0]['model'];
+    const shouldRecommendVideos =
+      Boolean(selectedEventName) ||
+      /\b(youtube|video|watch|show me)\b/i.test(rawQuery);
+
+    let youtubeContext = '';
+    if (shouldRecommendVideos) {
+      const apiKey = process.env.YOUTUBE_API_KEY;
+      if (!apiKey) {
+        youtubeContext = '\n\n--- YOUTUBE VIDEOS ---\nUnavailable (missing API key)\n';
+      } else {
+        try {
+          const query = selectedEventName || rawQuery;
+          const response = await youtube.search.list({
+            key: apiKey,
+            part: ['snippet'],
+            q: `${query} Bali`,
+            maxResults: 2,
+            type: ['video'],
+          });
+          const items = response.data.items || [];
+          const videos = items
+            .map((item) => ({
+              title: item.snippet?.title ?? '',
+              url: item.id?.videoId
+                ? `https://www.youtube.com/watch?v=${item.id.videoId}`
+                : '',
+            }))
+            .filter((v) => v.title && v.url);
+
+          if (videos.length > 0) {
+            youtubeContext =
+              '\n\n--- YOUTUBE VIDEOS ---\n' +
+              videos
+                .map((v, i) => `${i + 1}. ${v.title}\n   ${v.url}`)
+                .join('\n');
+          }
+        } catch (error) {
+          console.error('YouTube Search Error:', error);
+          youtubeContext = '\n\n--- YOUTUBE VIDEOS ---\nFailed to fetch videos.\n';
+        }
+      }
+    }
+
+    const model = openai('gpt-4o-mini');
     const result = await streamText({
       model,
       system: `You are "Bli", a friendly Bali local and expert assistant.
@@ -246,7 +303,10 @@ Your goal is to provide clear, concise, and helpful advice about Bali laws, cust
 ${selectedEventName ? `CRITICAL CONTEXT: The user has selected the "${selectedEventName}" festival. 
 You MUST provide your answer specifically for this event context. 
 If the user asks "test" or "what is this", describe the "${selectedEventName}" festival and any relevant rules.
-DO NOT provide a general answer if an event is selected.` : ''}
+DO NOT provide a general answer if an event is selected.
+If the event is marked as "Priority: high", it means it is a very important cultural event (like Nyepi) with many strict rules. Encourage the user to ask more questions to stay safe and respectful.` : ''}
+
+If the retrieved context includes a "YOUTUBE VIDEOS" section, recommend 1-2 of those links in Quick Tips.
 
 CRITICAL: You MUST use the following Markdown headers for your response structure. Do not skip them.
 
@@ -267,7 +327,7 @@ ${isAllowedQuestion ? `### Risk Level
 Use the retrieved context below to inform your answer. If context is insufficient, state what's missing and suggest official sources.
 
 Retrieved context:
-${finalContext}`,
+${finalContext}${youtubeContext}`,
       messages: modelMessages,
     });
 
